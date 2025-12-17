@@ -13,16 +13,14 @@ import androidx.navigation.compose.composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import androidx.navigation.NavType
 import com.example.checkoutestimator.ui.theme.CheckoutEstimatorTheme
-import com.example.checkoutestimator.GameState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             CheckoutEstimatorTheme {
+                // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -45,6 +43,15 @@ fun ChessApp() {
                 navController = navController,
                 onNewGame = {
                     gameState.value = GameState() // Reset to a new game state
+                    navController.navigate("game")
+                }
+            )
+        }
+        composable("fen") {
+            FenScreen(
+                navController = navController,
+                onFenLoaded = { fen ->
+                    gameState.value = FenUtils.fenToGameState(fen)
                     navController.navigate("game")
                 }
             )
