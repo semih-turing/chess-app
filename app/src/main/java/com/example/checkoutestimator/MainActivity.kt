@@ -3,22 +3,33 @@ package com.example.checkoutestimator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.navigation.NavType
+import com.example.checkoutestimator.ui.theme.CheckoutEstimatorTheme
+import com.example.checkoutestimator.FenScreen
+import com.example.checkoutestimator.GameState
+import com.example.checkoutestimator.FenUtils
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    CheckoutEstimatorScreen()
+            CheckoutEstimatorTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    ChessApp()
                 }
             }
         }
@@ -26,60 +37,34 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun CheckoutEstimatorScreen() {
-    var totalAmountText by remember { mutableStateOf("") }
-    var itemCountText by remember { mutableStateOf("") }
+fun ChessApp() {
+    val navController = rememberNavController()
+    val gameState = remember { mutableStateOf(GameState()) }
 
-    val totalAmount = totalAmountText.toDoubleOrNull()
-    val itemCount = itemCountText.toIntOrNull()
-
-    // Divide-by-zero risk area, intentionally guarded
-    val resultMessage = when {
-        totalAmount == null -> "Enter a valid total amount."
-        itemCount == null -> "Enter a valid item count."
-        itemCount == 0 -> "Item count cannot be 0 (prevents divide-by-zero)."
-        else -> {
-            val estimatedUnitPrice = totalAmount / itemCount
-            "Estimated unit price: %.2f".format(estimatedUnitPrice)
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "Checkout Estimator",
-            style = MaterialTheme.typography.headlineSmall
-        )
-
-        OutlinedTextField(
-            value = totalAmountText,
-            onValueChange = { totalAmountText = it },
-            label = { Text("Total amount") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = itemCountText,
-            onValueChange = { itemCountText = it },
-            label = { Text("Item count") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = resultMessage,
-                modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyLarge
+    NavHost(navController = navController, startDestination = "menu") {
+        composable("menu") {
+            MenuScreen(
+                navController = navController,
+                onNewGame = {
+                    gameState.value = GameState() // Reset to a new game state
+                    navController.navigate("game")
+                }
             )
+        }
+        composable("fen") {
+            FenScreen(
+                navController = navController,
+                onFenLoaded = { fen ->
+                    gameState.value = FenUtils.fenToGameState(fen)
+                    navController.navigate("game")
+                }
+            )
+        }
+        composable("game") {
+            GameScreen(navController, gameState.value)
+        }
+        composable("about") {
+            AboutScreen(navController)
         }
     }
 }
