@@ -16,9 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.NavType
 import com.example.checkoutestimator.ui.theme.CheckoutEstimatorTheme
-import com.example.checkoutestimator.FenScreen
 import com.example.checkoutestimator.GameState
-import com.example.checkoutestimator.FenUtils
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
