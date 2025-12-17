@@ -51,15 +51,6 @@ fun ChessApp() {
                 }
             )
         }
-        composable("fen") {
-            FenScreen(
-                navController = navController,
-                onFenLoaded = { fen ->
-                    gameState.value = FenUtils.fenToGameState(fen)
-                    navController.navigate("game")
-                }
-            )
-        }
         composable("game") {
             GameScreen(navController, gameState.value)
         }
