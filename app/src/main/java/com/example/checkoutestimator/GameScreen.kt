@@ -39,7 +39,6 @@ import kotlin.math.roundToInt
 
 @Composable
 fun GameScreen(navController: NavController, gameState: GameState) {
-    val selectedPieceName = remember { mutableStateOf("None") }
     val squareSize = ChessConstants.SQUARE_SIZE
     val squareSizePx = with(LocalDensity.current) { ChessConstants.SQUARE_SIZE.toPx() }
 
@@ -61,20 +60,6 @@ fun GameScreen(navController: NavController, gameState: GameState) {
         Spacer(modifier = Modifier.height(16.dp))
         Box(
             modifier = Modifier
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onPress = { offset ->
-                            val col = (offset.x / squareSizePx).toInt().coerceIn(0, 7)
-                            val row = (offset.y / squareSizePx).toInt().coerceIn(0, 7)
-                            val piece = gameState.board.value[row][col]
-                            if (piece != null) {
-                                selectedPieceName.value = "${piece.player.name.replaceFirstChar { it.uppercase() }} ${piece.type.name}"
-                            } else {
-                                selectedPieceName.value = "Empty"
-                            }
-                        }
-                    )
-                }
                 .pointerInput(Unit) {
                     detectDragGestures(
                         onDragStart = { pressOffset ->
@@ -126,8 +111,6 @@ fun GameScreen(navController: NavController, gameState: GameState) {
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Text("Status: ${gameState.status.value}")
-        Text("Selected: ${selectedPieceName.value}")
     }
 }
 

@@ -24,8 +24,5 @@ fun MenuScreen(navController: NavController, onNewGame: () -> Unit) {
         Button(onClick = onNewGame) {
             Text("New Game")
         }
-        Button(onClick = { navController.navigate("about") }) {
-            Text("About")
-        }
     }
 }

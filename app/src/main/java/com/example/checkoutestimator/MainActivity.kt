@@ -52,8 +52,5 @@ fun ChessApp() {
         composable("game") {
             GameScreen(navController, gameState.value)
         }
-        composable("about") {
-            AboutScreen(navController)
-        }
     }
 }
