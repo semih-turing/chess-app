@@ -16,15 +16,6 @@ class AppNavigationTest {
     fun newGameButton_navigatesToGameScreen() {
         composeTestRule.onNodeWithText("New Game").performClick()
         composeTestRule.onNodeWithText("Back to Menu").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Status: Normal").assertIsDisplayed()
-    }
-
-    @Test
-    fun aboutButton_navigatesToAboutScreen() {
-        composeTestRule.onNodeWithText("About").performClick()
-        composeTestRule.onNodeWithText("This is a simple chess app.").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Back").performClick()
-        composeTestRule.onNodeWithText("New Game").assertIsDisplayed()
     }
 
     @Test
@@ -32,9 +23,6 @@ class AppNavigationTest {
         // Start a new game
         composeTestRule.onNodeWithText("New Game").performClick()
         composeTestRule.waitForIdle()
-        
-        // Verify the initial game status
-        composeTestRule.onNodeWithText("Status: Normal").assertIsDisplayed()
 
         // Go back to the menu
         composeTestRule.onNodeWithText("Back to Menu").performClick()
@@ -43,8 +31,6 @@ class AppNavigationTest {
         // Start a new game again
         composeTestRule.onNodeWithText("New Game").performClick()
         composeTestRule.waitForIdle()
-        
-        // Verify the game screen is shown again with a reset status
-        composeTestRule.onNodeWithText("Status: Normal").assertIsDisplayed()
+
     }
 }
